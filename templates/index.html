@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>映画選択</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>好きな映画を選択</h1>
+
+    {% if error %}
+      <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form action="" method="post">
+        <select name="select1" id="select1">
+          <option value="__none__" selected>-- 選んでください --</option>
+          {{ movies }}
+        </select>
+
+        <br>
+
+        <select name="select2" id="select2">
+          <option value="__none__" selected>-- 選んでください --</option>
+          {{ movies }}
+        </select>
+
+        <br>
+
+        <select name="select3" id="select3">
+          <option value="__none__" selected>-- 選んでください --</option>
+          {{ movies }}
+        </select>
+
+        <br>
+        <input type="submit" value="おすすめ映画を表示"/>
+    </form>
+
+<script>
+const selects = [
+  document.getElementById("select1"),
+  document.getElementById("select2"),
+  document.getElementById("select3"),
+];
+
+function updateDisabledOptions() {
+  // __none__ 以外で選ばれている値
+  const chosen = new Set(
+    selects.map(s => s.value).filter(v => v && v !== "__none__")
+  );
+
+  selects.forEach(sel => {
+    const myValue = sel.value;
+    Array.from(sel.options).forEach(opt => {
+      if (!opt.value || opt.value === "__none__") {
+        opt.disabled = false;
+        return;
+      }
+      // 他で選ばれている値だけを無効化
+      opt.disabled = (opt.value !== myValue) && chosen.has(opt.value);
+    });
+  });
+}
+
+selects.forEach(s => s.addEventListener("change", updateDisabledOptions));
+window.addEventListener("DOMContentLoaded", updateDisabledOptions);
+</script>
+</body>
+</html>
